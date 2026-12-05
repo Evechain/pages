@@ -184,14 +184,10 @@ function Header({
   route,
   navigate,
   onSearch,
-  theme,
-  toggleTheme,
 }: {
   route: PageId;
   navigate: (id: PageId) => void;
   onSearch: () => void;
-  theme: "dark" | "light";
-  toggleTheme: () => void;
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const go = (id: PageId) => {
@@ -220,9 +216,6 @@ function Header({
           </button>
         </nav>
         <div className="topbar-actions">
-          <button className="icon-button theme-toggle" onClick={toggleTheme} aria-label="Toggle color theme" title="Toggle theme">
-            <Icon name={theme === "dark" ? "sun" : "moon"} size={16} />
-          </button>
           <button className="search-trigger" onClick={onSearch} aria-label="Search pages">
             <span className="search-trigger-icon"><Icon name="search" size={15} /></span><span>Search</span><kbd>⌘ K</kbd>
           </button>
@@ -938,25 +931,6 @@ function Footer({ navigate }: { navigate: (id: PageId) => void }) {
 export default function App() {
   const { route, navigate } = useRoute();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">(() => {
-    try {
-      const saved = window.localStorage.getItem("evechain-theme");
-      if (saved === "dark" || saved === "light") return saved;
-      return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-    } catch {
-      return "dark";
-    }
-  });
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    try {
-      window.localStorage.setItem("evechain-theme", theme);
-    } catch {
-      // The interface remains usable when browser storage is unavailable.
-    }
-  }, [theme]);
-
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -987,8 +961,6 @@ export default function App() {
         route={route}
         navigate={navigate}
         onSearch={() => setSearchOpen(true)}
-        theme={theme}
-        toggleTheme={() => setTheme((current) => current === "dark" ? "light" : "dark")}
       />
       <main key={route} className={route === "home" ? "route-content route-home" : "route-content"}>
         {content}
