@@ -1,30 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#171027"/><stop offset="1" stop-color="#07050D"/>
+      <stop stop-color="#161616"/><stop offset="1" stop-color="#030303"/>
     </linearGradient>
-    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(930 290) rotate(90) scale(360 430)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#8B35F4" stop-opacity=".34"/><stop offset="1" stop-color="#8B35F4" stop-opacity="0"/>
-    </radialGradient>
     <pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse">
-      <path d="M42 0H0V42" stroke="#BFA2FF" stroke-opacity=".08"/>
+      <path d="M42 0H0V42" stroke="#FFFFFF" stroke-opacity=".07"/>
     </pattern>
   </defs>
   <path fill="url(#bg)" d="M0 0h1200v630H0z"/>
-  <path fill="url(#glow)" d="M0 0h1200v630H0z"/>
   <path fill="url(#grid)" d="M0 0h1200v630H0z"/>
   <image href="/brand/evechain-mark.svg" x="82" y="76" width="104" height="104"/>
-  <text x="210" y="137" fill="#F7F2FF" font-family="Arial,sans-serif" font-size="43" font-weight="700" letter-spacing="-1.5">Evechain</text>
-  <text x="212" y="166" fill="#B9A7D9" font-family="monospace" font-size="12" letter-spacing="3.6">VECTOR NETWORK</text>
-  <text x="88" y="286" fill="#C084FC" font-family="monospace" font-size="14" letter-spacing="3">THE WEB4 NETWORK</text>
-  <text x="88" y="374" fill="#F7F2FF" font-family="Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-3">Build on a network</text>
-  <text x="88" y="448" fill="#C084FC" font-family="Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-3">that can prove its work.</text>
-  <text x="91" y="500" fill="#B9B0C8" font-family="Arial,sans-serif" font-size="19">A verifiable protocol for identities, entities, agents and value.</text>
-  <g transform="translate(900 248)" stroke="#B78BFF" stroke-opacity=".42">
+  <text x="210" y="137" fill="#FFFFFF" font-family="Space Grotesk,Arial,sans-serif" font-size="45" font-weight="700" letter-spacing="-1.5">Evechain</text>
+  <text x="212" y="166" fill="#AFAFAF" font-family="IBM Plex Mono,monospace" font-size="13" letter-spacing="3.6">VECTOR NETWORK</text>
+  <text x="88" y="286" fill="#BEBEBE" font-family="IBM Plex Mono,monospace" font-size="15" letter-spacing="3">THE WEB4 NETWORK</text>
+  <text x="88" y="374" fill="#FFFFFF" font-family="Space Grotesk,Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="-3">Build on a network</text>
+  <text x="88" y="448" fill="#AFAFAF" font-family="Space Grotesk,Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="-3">that can prove its work.</text>
+  <text x="91" y="500" fill="#BDBDBD" font-family="Plus Jakarta Sans,Arial,sans-serif" font-size="20">A verifiable protocol for identities, entities, agents and value.</text>
+  <g transform="translate(900 248)" stroke="#FFFFFF" stroke-opacity=".32">
     <circle cx="0" cy="0" r="148"/><circle cx="0" cy="0" r="112" stroke-dasharray="4 11"/>
     <path d="m0-148 128 74v148L0 148-128 74V-74L0-148Z"/>
     <path d="M0-148V0m0 0 128 74M0 0l-128 74"/>
   </g>
-  <path d="M88 565h1024" stroke="#B78BFF" stroke-opacity=".28"/>
-  <text x="88" y="596" fill="#9B8BAB" font-family="monospace" font-size="11" letter-spacing="2">RUST KERNEL · BFT CONSENSUS · VECTOR LANGUAGE · EVENT-SOURCED STATE</text>
+  <path d="M88 565h1024" stroke="#FFFFFF" stroke-opacity=".25"/>
+  <text x="88" y="596" fill="#AAAAAA" font-family="IBM Plex Mono,monospace" font-size="12" letter-spacing="2">RUST KERNEL · BFT CONSENSUS · VECTOR LANGUAGE · EVENT-SOURCED STATE</text>
 </svg>
