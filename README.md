@@ -64,7 +64,7 @@ Create a Git-connected Pages project:
    | Setting | Value |
    | --- | --- |
    | Framework preset | React (Vite), or None |
-   | Root directory | `/` (repository root; leave blank if Cloudflare treats blank as root) |
+   | Root directory | Leave blank (repository root) |
    | Build command | `npm run build` |
    | Build output directory | `dist` |
    | Environment variable | `NODE_VERSION=24` |
