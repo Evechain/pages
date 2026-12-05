@@ -15,6 +15,36 @@ import type { PageId } from "./data";
 const GITHUB_CORE = "https://github.com/Evechain/core";
 const DOCS_QUICKSTART = "https://github.com/Evechain/core/blob/main/docs/developers/QUICKSTART.md";
 
+type IconName = "arrow-right"|"arrow-up-right"|"chevron-down"|"search"|"sun"|"moon"|"network"|"key-round"|"history"|"shield-check"|"layers"|"code"|"book-open"|"copy"|"check"|"arrow-up"|"menu"|"x"|"compass"|"activity"|"home"|"building";
+const iconArtwork: Record<IconName, ReactNode> = {
+"arrow-right": <><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></>,
+"arrow-up-right": <><path d="M7 17 17 7"/><path d="M7 7h10v10"/></>,
+"chevron-down": <path d="m6 9 6 6 6-6"/>,
+search: <><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></>,
+sun: <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></>,
+moon: <path d="M20.5 14.1A8.5 8.5 0 0 1 9.9 3.5 8.8 8.8 0 1 0 20.5 14.1Z"/>,
+network: <><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="m10.9 7-4.8 9m7-9 4.8 9M7.3 18h9.4"/></>,
+"key-round": <><circle cx="8" cy="15" r="5"/><path d="m11.5 11.5 8-8M16 7l2 2m-5 1 2 2"/></>,
+history: <><path d="M3 12a9 9 0 1 0 2.7-6.4L3 8"/><path d="M3 3v5h5m4-1v5l3 2"/></>,
+"shield-check": <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></>,
+layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></>,
+code: <path d="m8 8-4 4 4 4m8-8 4 4-4 4m-2-12-4 16"/>,
+"book-open": <><path d="M12 7v14m0-14C9 4.5 5.5 4 3 5v13c3-1 6-.5 9 2m0-13c3-2.5 6.5-3 9-2v13c-3-1-6-.5-9 2"/></>,
+copy: <><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></>,
+check: <path d="m5 12 4 4L19 6"/>,
+"arrow-up": <><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></>,
+menu: <path d="M4 7h16M4 12h16M4 17h16"/>,
+x: <path d="m18 6-12 12M6 6l12 12"/>,
+compass: <><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></>,
+activity: <path d="M3 12h4l3-8 4 16 3-8h4"/>,
+home: <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1Z"/>,
+building: <><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h2m2 0h2M9 11h2m2 0h2M9 15h2m2 0h2M10 21v-3h4v3"/></>
+};
+function Icon({name,size=16,strokeWidth=1.8,className=""}:{name:IconName;size?:number;strokeWidth?:number;className?:string}) {
+ return <svg className={("ui-icon "+className).trim()} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">{iconArtwork[name]}</svg>;
+}
+const navIcons: Record<PageId,IconName> = {home:"home",protocol:"shield-check",architecture:"layers",developers:"code",operations:"activity",network:"network",organization:"building"};
+
 function readRoute(): PageId {
   if (typeof window === "undefined") return "home";
   const raw = window.location.hash.replace(/^#\/?/, "").split("?")[0];
@@ -52,18 +82,7 @@ function useRoute() {
 }
 
 function BrandMark({ compact = false }: { compact?: boolean }) {
-  return (
-    <span className={"brand-mark" + (compact ? " brand-mark-compact" : "")} aria-hidden="true">
-      <svg viewBox="0 0 36 36" fill="none">
-        <path d="M18 4.5 29.7 11.25v13.5L18 31.5 6.3 24.75v-13.5L18 4.5Z" />
-        <path d="M18 4.5v13.5m0 0 11.7 6.75M18 18 6.3 24.75m11.7-6.75 5.9-3.4" />
-        <circle cx="18" cy="18" r="2.3" />
-        <circle cx="18" cy="4.5" r="1.6" />
-        <circle cx="29.7" cy="24.75" r="1.6" />
-        <circle cx="6.3" cy="24.75" r="1.6" />
-      </svg>
-    </span>
-  );
+  return <img className={"brand-mark" + (compact ? " brand-mark-compact" : "")} src="/brand/evechain-mark.svg" alt="" aria-hidden="true" />;
 }
 
 function Wordmark({ onClick }: { onClick: () => void }) {
@@ -71,7 +90,7 @@ function Wordmark({ onClick }: { onClick: () => void }) {
     <button className="wordmark" onClick={onClick} aria-label="Evechain home">
       <BrandMark />
       <span className="wordmark-copy">
-        <strong>EVECHAIN</strong>
+        <strong>Evechain</strong>
         <small>VECTOR NETWORK</small>
       </span>
     </button>
@@ -83,7 +102,7 @@ function Eyebrow({ children, mark = false }: { children: ReactNode; mark?: boole
 }
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <span aria-hidden="true" className="arrow-glyph">{diagonal ? "↗" : "→"}</span>;
+  return <Icon name={diagonal ? "arrow-up-right" : "arrow-right"} size={14} className="arrow-glyph" />;
 }
 
 function ExternalLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
@@ -142,7 +161,7 @@ function CopyButton({ value, label = "Copy" }: { value: string; label?: string }
       setCopied(false);
     }
   };
-  return <button className="copy-button" onClick={copy} type="button">{copied ? "Copied" : label}</button>;
+  return <button className="copy-button" onClick={copy} type="button"><Icon name={copied ? "check" : "copy"} size={13} />{copied ? "Copied" : label}</button>;
 }
 
 function CodeBlock({ lines, language = "SHELL", title }: { lines: string[]; language?: string; title?: string }) {
@@ -190,7 +209,7 @@ function Header({
               key={item.id}
               onClick={() => go(item.id)}
             >
-              {item.label}
+              <Icon name={navIcons[item.id]} size={14} className="nav-icon" />{item.label}
             </button>
           ))}
           <button
@@ -202,14 +221,14 @@ function Header({
         </nav>
         <div className="topbar-actions">
           <button className="icon-button theme-toggle" onClick={toggleTheme} aria-label="Toggle color theme" title="Toggle theme">
-            {theme === "dark" ? "☼" : "◐"}
+            <Icon name={theme === "dark" ? "sun" : "moon"} size={16} />
           </button>
           <button className="search-trigger" onClick={onSearch} aria-label="Search pages">
-            <span className="search-trigger-icon">⌕</span><span>Search</span><kbd>⌘ K</kbd>
+            <span className="search-trigger-icon"><Icon name="search" size={15} /></span><span>Search</span><kbd>⌘ K</kbd>
           </button>
           <ExternalLink href={GITHUB_CORE} className="topbar-github">GitHub <Arrow diagonal /></ExternalLink>
           <button className="menu-toggle" onClick={() => setMenuOpen((open) => !open)} aria-label="Toggle navigation">
-            <span /><span />
+            <Icon name={menuOpen ? "x" : "menu"} size={18} />
           </button>
         </div>
       </div>
@@ -309,21 +328,21 @@ function HomePage({ navigate }: { navigate: (id: PageId) => void }) {
         <div className="feature-grid">
           <article className="feature-card feature-card-large">
             <div className="feature-number">01 / IDENTITY</div>
-            <div className="feature-symbol symbol-orbit">◎</div>
+            <div className="feature-symbol symbol-orbit"><Icon name="network" size={24} /></div>
             <h3>Principals with clear roles</h3>
             <p>Persons, Entities, Agents, Participants and Nodes are distinct protocol identities. An agent never becomes an owner or signer by assumption.</p>
             <button className="text-link" onClick={() => navigate("protocol")}>Understand the model <Arrow /></button>
           </article>
           <article className="feature-card">
             <div className="feature-number">02 / AUTHORITY</div>
-            <div className="feature-symbol symbol-keys">⌑</div>
+            <div className="feature-symbol symbol-keys"><Icon name="key-round" size={23} /></div>
             <h3>Permissions that mean something</h3>
             <p>READ, WRITE, OWN and ACT are separate rights with scoped grants, limits, expiry and revocation.</p>
             <button className="text-link" onClick={() => navigate("protocol")}>Explore capabilities <Arrow /></button>
           </article>
           <article className="feature-card">
             <div className="feature-number">03 / HISTORY</div>
-            <div className="feature-symbol symbol-history">↝</div>
+            <div className="feature-symbol symbol-history"><Icon name="history" size={23} /></div>
             <h3>State with a history</h3>
             <p>Committed events, durable logs, certified checkpoints and deterministic reconstruction make state independently inspectable.</p>
             <button className="text-link" onClick={() => navigate("architecture")}>See the architecture <Arrow /></button>
@@ -348,7 +367,7 @@ function HomePage({ navigate }: { navigate: (id: PageId) => void }) {
               ["HISTORY", "Events · Proofs · Replay"],
             ].map(([title, detail], index) => (
               <div className="stack-row" key={title} style={{ marginLeft: index * 17 }}>
-                <span>{String(index + 1).padStart(2, "0")}</span><strong>{title}</strong><small>{detail}</small><i>↗</i>
+                <span>{String(index + 1).padStart(2, "0")}</span><strong>{title}</strong><small>{detail}</small><i><Icon name="arrow-up-right" size={13} /></i>
               </div>
             ))}
           </div>
@@ -361,7 +380,7 @@ function HomePage({ navigate }: { navigate: (id: PageId) => void }) {
           <p>Connect through native SDKs or the public protocol interfaces. Clients submit and inspect data; the Rust kernel remains authoritative for every state transition.</p>
         </div>
         <div className="language-row">
-          {sdkCards.map((sdk, index) => <div className="language-chip" key={sdk.id}><span>{String(index + 1).padStart(2, "0")}</span>{sdk.name}<i>↗</i></div>)}
+          {sdkCards.map((sdk, index) => <div className="language-chip" key={sdk.id}><span>{String(index + 1).padStart(2, "0")}</span>{sdk.name}<i><Icon name="arrow-up-right" size={13} /></i></div>)}
         </div>
         <div className="developer-cta">
           <div><strong>Get from zero to a local four-node Sandbox.</strong><small>Start with the quickstart, then connect using the SDK that fits your stack.</small></div>
@@ -444,7 +463,7 @@ function ProtocolPage({ navigate }: { navigate: (id: PageId) => void }) {
           ].map(([number, title, subtitle], i) => (
             <div className="hierarchy-level" key={title}>
               <span>{number}</span><div><strong>{title}</strong><small>{subtitle}</small></div>
-              {i < 3 && <i>↓</i>}
+              {i < 3 && <i><Icon name="chevron-down" size={14} /></i>}
             </div>
           ))}
         </div>
@@ -482,7 +501,7 @@ function ArchitecturePage({ navigate }: { navigate: (id: PageId) => void }) {
         <div className="architecture-map-head"><Eyebrow>EXECUTION PATH</Eyebrow><span>FROM SOURCE TO SHARED STATE</span></div>
         <div className="architecture-pipeline">
           {[".vx / .vdx", "Compile", "Rust kernel", "BFT quorum", "Commit log"].map((step, index) => (
-            <div className="pipeline-step" key={step}><span>0{index + 1}</span><strong>{step}</strong>{index < 4 && <i>→</i>}</div>
+            <div className="pipeline-step" key={step}><span>0{index + 1}</span><strong>{step}</strong>{index < 4 && <i><Icon name="arrow-right" size={13} /></i>}</div>
           ))}
         </div>
         <p>Programs are parsed and validated, staged against a cloned state, independently recompiled and re-executed by signers, then committed with durable event history.</p>
@@ -502,9 +521,9 @@ function ArchitecturePage({ navigate }: { navigate: (id: PageId) => void }) {
       <section className="section-panel section-panel-compact">
         <div className="panel-heading"><div><Eyebrow>STATE AND HISTORY</Eyebrow><h2>Snapshots accelerate.<br /><span>Events remain the record.</span></h2></div><p>Committed events are the durable history. Snapshots and indexes support performance and recovery; deterministic replay rebuilds state from verified event sequences.</p></div>
         <div className="history-flow">
-          <div><span>01</span><strong>Signed operation</strong><small>Identity + nonce + scope</small></div><i>→</i>
-          <div><span>02</span><strong>Kernel transition</strong><small>Validation + atomic apply</small></div><i>→</i>
-          <div><span>03</span><strong>Quorum commit</strong><small>Verified certificate</small></div><i>→</i>
+          <div><span>01</span><strong>Signed operation</strong><small>Identity + nonce + scope</small></div><i><Icon name="arrow-right" size={13} /></i>
+          <div><span>02</span><strong>Kernel transition</strong><small>Validation + atomic apply</small></div><i><Icon name="arrow-right" size={13} /></i>
+          <div><span>03</span><strong>Quorum commit</strong><small>Verified certificate</small></div><i><Icon name="arrow-right" size={13} /></i>
           <div><span>04</span><strong>Event history</strong><small>Replay + reconstruction</small></div>
         </div>
       </section>
@@ -711,13 +730,13 @@ function NetworkConsole() {
   return (
     <section className="network-console">
       <div className="console-form-panel">
-        <div className="console-icon">⌁</div>
+        <div className="console-icon"><Icon name="network" size={21} /></div>
         <Eyebrow>READ-ONLY ENDPOINT INSPECTOR</Eyebrow>
         <h2>Connect to a node<br /><span>you control.</span></h2>
         <p>Enter a node's public HTTP API base URL. The console requests health, network information and network status. It does not submit transactions or request private keys.</p>
         <form className="endpoint-form" onSubmit={connect}>
           <label htmlFor="rpc-endpoint">HTTP API endpoint</label>
-          <div className="endpoint-input-wrap"><span>↗</span><input id="rpc-endpoint" type="url" value={endpoint} onChange={(event) => setEndpoint(event.target.value)} placeholder="https://rpc.your-network.example" required /></div>
+          <div className="endpoint-input-wrap"><span><Icon name="arrow-up-right" size={13} /></span><input id="rpc-endpoint" type="url" value={endpoint} onChange={(event) => setEndpoint(event.target.value)} placeholder="https://rpc.your-network.example" required /></div>
           <button type="submit" className="button button-primary endpoint-submit" disabled={busy}>{busy ? "Checking endpoint…" : "Inspect endpoint"} <Arrow /></button>
         </form>
         {error && <div className="console-error" role="alert">{error}</div>}
@@ -850,12 +869,12 @@ function SearchOverlay({
   return (
     <div className="search-backdrop" role="presentation" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
       <div className="search-modal" role="dialog" aria-modal="true" aria-label="Search Evechain">
-        <div className="search-modal-input"><span>⌕</span><input ref={inputRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search pages, guides and concepts…" onKeyDown={(event) => { if (event.key === "Escape") close(); }} /><kbd>ESC</kbd></div>
+        <div className="search-modal-input"><span><Icon name="search" size={18} /></span><input ref={inputRef} value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search pages, guides and concepts…" onKeyDown={(event) => { if (event.key === "Escape") close(); }} /><kbd>ESC</kbd></div>
         <div className="search-results">
           {results.map((result) => (
             "action" in result && result.action
-              ? <button key={result.label} onClick={() => { result.action?.(); close(); }}><span className="search-result-glyph">↗</span><span><strong>{result.label}</strong><small>{result.detail}</small></span><Arrow /></button>
-              : <a key={result.label} href={"href" in result ? result.href : "#"} target="_blank" rel="noreferrer" onClick={close}><span className="search-result-glyph">↗</span><span><strong>{result.label}</strong><small>{result.detail}</small></span><Arrow diagonal /></a>
+              ? <button key={result.label} onClick={() => { result.action?.(); close(); }}><span className="search-result-glyph"><Icon name="compass" size={16} /></span><span><strong>{result.label}</strong><small>{result.detail}</small></span><Arrow /></button>
+              : <a key={result.label} href={"href" in result ? result.href : "#"} target="_blank" rel="noreferrer" onClick={close}><span className="search-result-glyph"><Icon name="compass" size={16} /></span><span><strong>{result.label}</strong><small>{result.detail}</small></span><Arrow diagonal /></a>
           ))}
           {results.length === 0 && <div className="search-no-results">No matching pages. Try “SDK”, “Live” or “Agent”.</div>}
         </div>
@@ -926,7 +945,7 @@ export default function App() {
       </main>
       <Footer navigate={navigate} />
       <SearchOverlay open={searchOpen} close={() => setSearchOpen(false)} navigate={navigate} />
-      <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top">↑</button>
+      <button className="back-to-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><Icon name="arrow-up" size={16} /></button>
     </div>
   );
 }
