@@ -251,34 +251,34 @@ function HeroVisual() {
     <div className="hero-visual" aria-label="Illustration of identities and network components connected through a shared kernel">
       <div className="visual-orbit orbit-one" />
       <div className="visual-orbit orbit-two" />
-      <div className="visual-caption"><span className="live-dot" /> PROTOCOL MODEL <span>·</span> NOT LIVE TELEMETRY</div>
+      <div className="visual-caption">VECTOR NETWORK <span>·</span> PROTOCOL ARCHITECTURE</div>
       <svg viewBox="0 0 408 408" role="img" aria-hidden="true">
         <defs>
           <linearGradient id="linkLine" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#5bbf9c" stopOpacity=".18" />
-            <stop offset=".55" stopColor="#8ce6bf" stopOpacity=".8" />
-            <stop offset="1" stopColor="#73a9d7" stopOpacity=".26" />
+            <stop offset="0" stopColor="#777777" stopOpacity=".18" />
+            <stop offset=".55" stopColor="#f2f2f2" stopOpacity=".8" />
+            <stop offset="1" stopColor="#a0a0a0" stopOpacity=".26" />
           </linearGradient>
           <radialGradient id="coreGlow">
-            <stop offset="0" stopColor="#8fe4bd" stopOpacity=".24" />
-            <stop offset="1" stopColor="#8fe4bd" stopOpacity="0" />
+            <stop offset="0" stopColor="#f2f2f2" stopOpacity=".24" />
+            <stop offset="1" stopColor="#f2f2f2" stopOpacity="0" />
           </radialGradient>
         </defs>
         <circle cx="204" cy="208" r="112" fill="url(#coreGlow)" />
         {edges.map(([a,b]) => (
           <line key={a + "-" + b} x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y} stroke="url(#linkLine)" strokeWidth="1.2" />
         ))}
-        <circle cx="204" cy="208" r="62" stroke="#8fe4bd" strokeOpacity=".19" strokeDasharray="3 7" />
+        <circle cx="204" cy="208" r="62" stroke="#f2f2f2" strokeOpacity=".19" strokeDasharray="3 7" />
         {nodes.map((node, index) => (
           <g key={node.label}>
-            <circle cx={node.x} cy={node.y} r={node.r + 12} fill="#8fe4bd" opacity=".035" />
-            <circle cx={node.x} cy={node.y} r={node.r + 4} fill="#0d1a24" stroke={index === 3 ? "#8fe4bd" : "#6f9e9d"} strokeOpacity={index === 3 ? ".85" : ".55"} />
-            <circle cx={node.x} cy={node.y} r={node.r / 2.4} fill={index === 3 ? "#a8f3cf" : "#9dc8c0"} />
+            <circle cx={node.x} cy={node.y} r={node.r + 12} fill="#f2f2f2" opacity=".035" />
+            <circle cx={node.x} cy={node.y} r={node.r + 4} fill="#111111" stroke={index === 3 ? "#f2f2f2" : "#888888"} strokeOpacity={index === 3 ? ".85" : ".55"} />
+            <circle cx={node.x} cy={node.y} r={node.r / 2.4} fill={index === 3 ? "#ffffff" : "#c8c8c8"} />
           </g>
         ))}
-        <circle cx="204" cy="208" r="32" fill="#0c1922" stroke="#8fe4bd" strokeOpacity=".5" />
-        <path d="M204 187 222 197.5v21L204 229l-18-10.5v-21L204 187Z" stroke="#a4ecc8" strokeWidth="1.2" fill="none" />
-        <path d="M204 187v21m0 0 18 10.5M204 208l-18 10.5" stroke="#a4ecc8" strokeWidth="1.2" />
+        <circle cx="204" cy="208" r="32" fill="#080808" stroke="#f2f2f2" strokeOpacity=".5" />
+        <path d="M204 187 222 197.5v21L204 229l-18-10.5v-21L204 187Z" stroke="#f2f2f2" strokeWidth="1.2" fill="none" />
+        <path d="M204 187v21m0 0 18 10.5M204 208l-18 10.5" stroke="#f2f2f2" strokeWidth="1.2" />
       </svg>
       {nodes.filter((n) => n.label !== "KERNEL").map((node) => (
         <span className={"visual-label label-" + node.label.toLowerCase()} key={node.label}>{node.label}</span>
@@ -391,7 +391,7 @@ function HomePage({ navigate }: { navigate: (id: PageId) => void }) {
       <section className="section-shell section-block">
         <div className="section-heading">
           <div><Eyebrow>NETWORK PROFILES</Eyebrow><h2>Clear environments.<br /><span>Different responsibilities.</span></h2></div>
-          <p>Sandbox, Beta and Live are distinct operating profiles. A profile name is not a claim that a public network is currently running.</p>
+          <p>Sandbox, Beta and Live are operating profiles with distinct deployment, governance and availability requirements.</p>
         </div>
         <div className="profile-grid">
           {profileCards.map((profile) => (
@@ -645,8 +645,10 @@ type JsonRecord = Record<string, unknown>;
 type NetworkResult = {
   baseUrl: string;
   health?: JsonRecord;
+  readiness?: JsonRecord;
   info?: JsonRecord;
   status?: JsonRecord;
+  consensus?: JsonRecord;
   errors: string[];
   checkedAt: string;
 };
@@ -665,7 +667,7 @@ function NetworkConsole() {
 
   const readJson = async (url: string): Promise<JsonRecord> => {
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 9000);
+    const timeout = window.setTimeout(() => controller.abort(), 12000);
     try {
       const response = await fetch(url, {
         method: "GET",
@@ -673,10 +675,20 @@ function NetworkConsole() {
         cache: "no-store",
         signal: controller.signal,
       });
-      const body: unknown = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error("HTTP " + response.status + " from " + url);
-      if (body && typeof body === "object" && !Array.isArray(body)) return body as JsonRecord;
-      return { response: body };
+      const raw = await response.text();
+      let body: unknown = {};
+      if (raw) {
+        try {
+          body = JSON.parse(raw) as unknown;
+        } catch {
+          body = { response_text: raw.slice(0, 2000) };
+        }
+      }
+      const payload = body && typeof body === "object" && !Array.isArray(body)
+        ? body as JsonRecord
+        : { response: body };
+      // Keep non-2xx payloads so unhealthy/readiness responses remain diagnosable.
+      return { ...payload, _http_status: response.status, _http_ok: response.ok };
     } finally {
       window.clearTimeout(timeout);
     }
@@ -690,6 +702,7 @@ function NetworkConsole() {
     try {
       base = new URL(endpoint.trim());
       if (base.protocol !== "https:" && base.protocol !== "http:") throw new Error("Use an https:// or http:// endpoint.");
+      if (base.username || base.password) throw new Error("Do not include credentials in the endpoint URL.");
       if (window.location.protocol === "https:" && base.protocol === "http:" && !["localhost", "127.0.0.1", "[::1]"].includes(base.hostname)) {
         throw new Error("Use HTTPS for public endpoints. Plain HTTP is allowed only for localhost during local development.");
       }
@@ -699,33 +712,51 @@ function NetworkConsole() {
     }
     const root = base.toString().replace(/\/+$/, "");
     setBusy(true);
-    const paths = ["/healthz", "/v1/network/info", "/v1/network/status"];
+    const paths = ["/healthz", "/readyz", "/v1/network/info", "/v1/network/status", "/v1/consensus/status"];
     const responses = await Promise.allSettled(paths.map((path) => readJson(root + path)));
     const errors = responses.map((item, index) => item.status === "rejected"
       ? paths[index] + ": " + (item.reason instanceof Error ? item.reason.message : "Request failed")
       : "");
+    const values = responses.map((item) => item.status === "fulfilled" ? item.value : undefined);
     const data: NetworkResult = {
       baseUrl: root,
-      health: responses[0].status === "fulfilled" ? responses[0].value : undefined,
-      info: responses[1].status === "fulfilled" ? responses[1].value : undefined,
-      status: responses[2].status === "fulfilled" ? responses[2].value : undefined,
+      health: values[0],
+      readiness: values[1],
+      info: values[2],
+      status: values[3],
+      consensus: values[4],
       errors: errors.filter(Boolean),
       checkedAt: new Date().toLocaleString(),
     };
     setResult(data);
     setBusy(false);
-    if (!data.health && !data.info && !data.status) {
-      setError("No endpoint returned a readable response. Check the URL, API availability and CORS policy.");
+    if (values.every((value) => value === undefined)) {
+      setError("No endpoint returned a response. Check the URL, node API availability and CORS policy.");
     }
   };
 
   const info = result?.info ?? {};
   const status = result?.status ?? {};
   const health = result?.health ?? {};
-  const networkId = info.network_id ?? info.networkId ?? status.network_id ?? status.networkId;
-  const protocol = info.protocol_version ?? info.protocolVersion ?? status.protocol_version ?? status.protocolVersion;
-  const profile = info.profile ?? info.network_profile ?? status.profile ?? status.network_profile;
-  const height = status.height ?? status.block_height ?? status.committed_height ?? status.ledger_height;
+  const readiness = result?.readiness ?? {};
+  const consensus = result?.consensus ?? {};
+  const networkId = info.network_id ?? info.networkId ?? status.network_id ?? status.networkId ?? health.network_id;
+  const protocol = info.protocol_version ?? info.protocolVersion ?? status.protocol_version ?? status.protocolVersion ?? health.protocol_version;
+  const profile = info.profile ?? info.network_profile ?? status.profile ?? status.network_profile ?? health.profile;
+  const height = status.height ?? status.block_height ?? status.committed_height ?? status.ledger_height ?? consensus.height ?? health.height;
+  const probeResults = [
+    ["Health", health, "/healthz"],
+    ["Readiness", readiness, "/readyz"],
+    ["Network info", info, "/v1/network/info"],
+    ["Network status", status, "/v1/network/status"],
+    ["Consensus status", consensus, "/v1/consensus/status"],
+  ] as const;
+  const httpFailures = probeResults.some(([, payload]) => payload._http_ok === false);
+  const checkHasWarnings = Boolean(result && (result.errors.length > 0 || httpFailures));
+  const responseLabel = (payload: JsonRecord, path: string) => {
+    if (typeof payload._http_status === "number") return "HTTP " + payload._http_status;
+    return result?.errors.some((item) => item.startsWith(path + ":")) ? "Request failed" : "Unavailable";
+  };
 
   return (
     <section className="network-console">
@@ -733,7 +764,7 @@ function NetworkConsole() {
         <div className="console-icon"><Icon name="network" size={21} /></div>
         <Eyebrow>READ-ONLY ENDPOINT INSPECTOR</Eyebrow>
         <h2>Connect to a node<br /><span>you control.</span></h2>
-        <p>Enter a node's public HTTP API base URL. The console requests health, network information and network status. It does not submit transactions or request private keys.</p>
+        <p>Inspect the live health, readiness, network and consensus endpoints of a node you operate or trust. All requests are read-only; no signing keys or credentials are requested.</p>
         <form className="endpoint-form" onSubmit={connect}>
           <label htmlFor="rpc-endpoint">HTTP API endpoint</label>
           <div className="endpoint-input-wrap"><span><Icon name="arrow-up-right" size={13} /></span><input id="rpc-endpoint" type="url" value={endpoint} onChange={(event) => setEndpoint(event.target.value)} placeholder="https://rpc.your-network.example" required /></div>
@@ -746,35 +777,40 @@ function NetworkConsole() {
         {!result && !busy && (
           <div className="console-empty">
             <div className="empty-orbit"><i /><i /><i /></div>
-            <strong>Waiting for an endpoint</strong>
-            <p>Network details will appear here after a successful response. No sample or simulated values are shown.</p>
-            <span>GET /healthz</span><span>GET /v1/network/info</span><span>GET /v1/network/status</span>
+            <strong>Connect to a node</strong>
+            <p>Enter an API base URL to retrieve current health, readiness, network and consensus responses directly from that node.</p>
+            <span>GET /healthz</span><span>GET /readyz</span><span>GET /v1/consensus/status</span>
           </div>
         )}
-        {busy && <div className="console-empty console-loading"><div className="loading-ring" /><strong>Requesting node data</strong><p>Checking the health and network endpoints.</p></div>}
+        {busy && <div className="console-empty console-loading"><div className="loading-ring" /><strong>Checking node operations</strong><p>Requesting five read-only endpoints and recording their HTTP responses.</p></div>}
         {result && (
           <div className="result-view">
-            <div className="result-header"><div><span className="result-status-dot" /><strong>RESPONSE RECEIVED</strong></div><small>{result.checkedAt}</small></div>
+            <div className="result-header"><div><span className={"result-status-dot" + (checkHasWarnings ? " result-status-warning" : "")} /><strong>{checkHasWarnings ? "CHECK COMPLETED WITH WARNINGS" : "NODE CHECK COMPLETED"}</strong></div><small>{result.checkedAt}</small></div>
             <div className="result-endpoint">{result.baseUrl}</div>
             <div className="result-metrics">
               <div><span>NETWORK ID</span><strong>{displayValue(networkId)}</strong></div>
               <div><span>PROFILE</span><strong>{displayValue(profile)}</strong></div>
               <div><span>PROTOCOL</span><strong>{displayValue(protocol)}</strong></div>
               <div><span>HEIGHT</span><strong>{displayValue(height)}</strong></div>
+              <div><span>QUORUM THRESHOLD</span><strong>{displayValue(consensus.quorum_threshold_bps ?? consensus.quorumThresholdBps)}</strong></div>
             </div>
             <div className="endpoint-responses">
-              {[
-                ["Health", health, "/healthz"],
-                ["Network info", info, "/v1/network/info"],
-                ["Network status", status, "/v1/network/status"],
-              ].map(([label, payload, path]) => (
-                <details className="endpoint-detail" key={label as string}>
-                  <summary><strong>{label as string}</strong><code>{path as string}</code><span>{payload && Object.keys(payload as JsonRecord).length ? "Received" : "Unavailable"}</span></summary>
-                  <pre>{payload && Object.keys(payload as JsonRecord).length ? JSON.stringify(payload, null, 2) : "No response data"}</pre>
+              {probeResults.map(([label, payload, path]) => (
+                <details className="endpoint-detail" key={path}>
+                  <summary><strong>{label}</strong><code>{path}</code><span>{responseLabel(payload, path)}</span></summary>
+                  <pre>{Object.keys(payload).length ? JSON.stringify(payload, null, 2) : "No response data"}</pre>
                 </details>
               ))}
             </div>
-            {result.errors.length > 0 && <div className="console-warnings"><strong>Some requests did not complete</strong>{result.errors.map((item) => <p key={item}>{item}</p>)}</div>}
+            {(result.errors.length > 0 || httpFailures) && (
+              <div className="console-warnings">
+                <strong>One or more node checks need attention</strong>
+                {result.errors.map((item) => <p key={item}>{item}</p>)}
+                {probeResults.filter(([, payload]) => payload._http_ok === false).map(([label, payload, path]) => (
+                  <p key={path}>{label} returned HTTP {String(payload._http_status)}.</p>
+                ))}
+              </div>
+            )}
             <div className="result-footnote">Read-only inspection · no transaction or signer operation was performed</div>
           </div>
         )}
@@ -789,7 +825,7 @@ function NetworkPage() {
       <PageIntro
         eyebrow="NETWORK / READ-ONLY CONSOLE"
         title="Inspect a network endpoint."
-        description="Connect to an RPC API you operate or trust. This console reads health, network identity and status; it never invents metrics or assumes a public endpoint is available."
+        description="Inspect live health, readiness, network identity, node status and consensus responses from an RPC endpoint you operate or trust. The site does not claim a public network status unless a real endpoint is configured and responds."
         aside={<div className="console-side-note"><span>GET ONLY</span><strong>Read-only requests</strong><small>Health · network info · status</small></div>}
       />
       <NetworkConsole />
@@ -799,7 +835,8 @@ function NetworkPage() {
           <div><code>GET</code><span>/healthz</span><small>Health check</small></div>
           <div><code>GET</code><span>/readyz</span><small>Readiness check</small></div>
           <div><code>GET</code><span>/v1/network/info</span><small>Network identity and protocol</small></div>
-          <div><code>GET</code><span>/v1/network/status</span><small>Network status</small></div>
+          <div><code>GET</code><span>/v1/network/status</span><small>Network state and height</small></div>
+          <div><code>GET</code><span>/v1/consensus/status</span><small>Signer set and quorum status</small></div>
           <div><code>GET</code><span>/v1/ws</span><small>WebSocket event stream</small></div>
         </div>
       </section>
@@ -893,7 +930,7 @@ function Footer({ navigate }: { navigate: (id: PageId) => void }) {
         <div className="footer-column"><strong>DEVELOP</strong><ExternalLink href={DOCS_QUICKSTART}>Quickstart</ExternalLink><ExternalLink href="https://github.com/Evechain/core">Core repository</ExternalLink><ExternalLink href="https://github.com/Evechain/docs">Documentation</ExternalLink></div>
         <div className="footer-column"><strong>ORGANIZATION</strong><button onClick={() => navigate("organization")}>Projects</button><ExternalLink href="https://github.com/Evechain">GitHub</ExternalLink><ExternalLink href="https://github.com/Evechain/core/blob/main/SECURITY.md">Security policy</ExternalLink></div>
       </div>
-      <div className="footer-bottom section-shell"><span>© {new Date().getFullYear()} EVECHAIN</span><span>VECTOR NETWORK / WEB4</span><span>OPEN SOURCE · VERIFIABLE BY DESIGN</span></div>
+      <div className="footer-bottom section-shell"><span>© {new Date().getFullYear()} EVECHAIN</span><span>VECTOR NETWORK / WEB4</span><span>OPEN SOURCE · NETWORK INFRASTRUCTURE</span></div>
     </footer>
   );
 }
@@ -901,10 +938,23 @@ function Footer({ navigate }: { navigate: (id: PageId) => void }) {
 export default function App() {
   const { route, navigate } = useRoute();
   const [searchOpen, setSearchOpen] = useState(false);
-  const [theme, setTheme] = useState<"dark" | "light">("dark");
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    try {
+      const saved = window.localStorage.getItem("evechain-theme");
+      if (saved === "dark" || saved === "light") return saved;
+      return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    } catch {
+      return "dark";
+    }
+  });
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem("evechain-theme", theme);
+    } catch {
+      // The interface remains usable when browser storage is unavailable.
+    }
   }, [theme]);
 
   useEffect(() => {
