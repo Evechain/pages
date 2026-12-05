@@ -11,73 +11,83 @@ The site introduces **Vector Network — Web4**, explains the protocol architect
 - **Architecture:** the source-to-commit pipeline and repository map, with the Rust kernel shown as the authoritative state machine.
 - **Developers:** local Sandbox quickstart, five official SDK language entry points, signed client example and canonical documentation.
 - **Operations:** Sandbox, Beta and Live profile distinctions, Live readiness gates and operator runbooks.
-- **Network console:** opt-in, read-only HTTP inspection of \`/healthz\`, \`/v1/network/info\` and \`/v1/network/status\` at an endpoint supplied by the visitor.
+- **Network console:** opt-in, read-only HTTP inspection of `/healthz`, `/v1/network/info` and `/v1/network/status` at an endpoint supplied by the visitor.
 - **Organization:** current Evechain repositories and their documented responsibilities.
 
 The interface uses hash-based navigation and ships as static assets. No server runtime, database, credentials, API keys, wallet connection or backend is required to host the organization site.
 
 ## Source of truth
 
-The pages are based on the current \`Evechain/core\` repository and the public Evechain organization repositories. Core protocol descriptions intentionally follow these boundaries:
+The pages are based on the current `Evechain/core` repository and the public Evechain organization repositories. Core protocol descriptions intentionally follow these boundaries:
 
-- Rust \`crates/vnetwork-core\` owns authoritative protocol state transitions.
+- Rust `crates/vnetwork-core` owns authoritative protocol state transitions.
 - BFT consensus uses a minimum supermajority quorum threshold of 6,667 basis points.
 - Durable events and consensus commits underpin state replay, reconstruction and recovery.
 - Web4 is the whole Vector Network protocol, not a product layered on top.
 - READ, WRITE, OWN and ACT are independent, scoped capabilities.
-- The current 3D token vector is \`[token, authratio(au), energy]\`; the core's present transfer invariant permits only the token dimension to move.
+- The current 3D token vector is `[token, authratio(au), energy]`; the core's present transfer invariant permits only the token dimension to move.
 - A joining participant, full node and authorized consensus signer are different roles.
 - The Security repository is described as a separate supplementary project, not as an integrated core crate.
 - The Live profile is described as a production profile with documented prerequisites. This website does not claim that a public Live network is already operating.
 
 ## Local development
 
-Requirements: Node.js 22.12+ (Node.js 24 recommended) and npm.
+Requirements: Node.js 24 and npm.
 
-\`\`\`bash
+```bash
 npm install
 npm run dev
-\`\`\`
+```
 
 Vite prints the local development URL. To run type checking and generate the production bundle:
 
-\`\`\`bash
+```bash
 npm run typecheck
 npm run build
 npm run preview
-\`\`\`
+```
 
-The build is emitted to \`dist/\`.
+The build is emitted to `dist/`.
 
-## GitHub Pages deployment
+## Cloudflare Pages deployment
 
-This repository is configured for the project Pages path \`/pages/\`.
+This repository is configured for Cloudflare Pages at the hostname root. It must not use the GitHub Pages `/pages/` base path.
 
-1. Open **Evechain/pages → Settings → Pages**.
-2. Under **Build and deployment**, select **GitHub Actions** as the source.
-3. Merge the website branch into \`main\`.
-4. The \`Deploy Evechain Pages\` workflow builds the app and publishes the \`dist/\` artifact.
-5. Review the workflow in the Actions tab and open the Pages URL shown by GitHub.
+Create a Git-connected Pages project:
 
-For a standard GitHub organization Pages setup, the expected project URL is:
+1. Open the Cloudflare dashboard and go to **Workers & Pages**.
+2. Select **Create application**, choose **Pages**, then choose **Connect to Git** / **Import an existing Git repository**.
+3. Authorize Cloudflare Pages to access the **Evechain** GitHub organization and select `Evechain/pages`.
+4. Set the production branch to `main`.
+5. Use these build settings:
 
-\`\`\`text
-https://evechain.github.io/pages/
-\`\`\`
+   | Setting | Value |
+   | --- | --- |
+   | Framework preset | React (Vite), or None |
+   | Root directory | Leave blank (repository root) |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+   | Environment variable | `NODE_VERSION=24` |
 
-If Evechain uses a custom domain or a different Pages configuration, use the URL shown in repository Settings → Pages. The Vite \`base\` value in \`vite.config.ts\` must match the published path.
+6. Select **Save and Deploy**.
 
-The workflow builds pull requests but only deploys from the default \`main\` branch. It does not publish preview deployments from unmerged branches.
+Cloudflare Pages Git integration builds and deploys pushes to the production branch and can create preview deployments for other branches. The resulting production URL is shown in the Cloudflare Pages project. Add a custom domain under the project's **Custom domains** settings when ready.
+
+### Continuous integration
+
+The GitHub Actions workflow in `.github/workflows/pages.yml` is a validation workflow only. It runs TypeScript checks and the Vite production build for pull requests and pushes to `main`; it does not try to deploy through GitHub Pages.
+
+Cloudflare Pages handles deployment through its Git integration. Do not enable GitHub Pages or add GitHub Pages deployment secrets for this setup.
 
 ## Network console and CORS
 
 The Network Console performs three GET requests directly from the visitor's browser:
 
-- \`GET {endpoint}/healthz\`
-- \`GET {endpoint}/v1/network/info\`
-- \`GET {endpoint}/v1/network/status\`
+- `GET {endpoint}/healthz`
+- `GET {endpoint}/v1/network/info`
+- `GET {endpoint}/v1/network/status`
 
-The endpoint must expose JSON responses and permit the Pages origin in its CORS policy. A cross-origin request can fail even if the node is healthy; in that case check the node's allowed-origin configuration or inspect the endpoint using an operator's own tooling.
+The endpoint must expose JSON responses and permit the Cloudflare Pages origin in its CORS policy. A cross-origin request can fail even if the node is healthy; in that case check the node's allowed-origin configuration or inspect the endpoint using an operator's own tooling.
 
 The console has no write controls and never asks for a signing key or passphrase. The site has no default endpoint and does not display simulated network telemetry.
 
@@ -85,7 +95,7 @@ The console has no write controls and never asks for a signing key or passphrase
 
 - Responsive desktop and mobile layouts.
 - Dark and light themes.
-- Keyboard-accessible navigation and command palette (\`⌘K\` / \`Ctrl+K\`).
+- Keyboard-accessible navigation and command palette (`⌘K` / `Ctrl+K`).
 - Reduced-motion preference support.
 - Semantic page landmarks, labels, and visible focus states.
 - No decorative chart that could be mistaken for live metrics.
@@ -93,7 +103,7 @@ The console has no write controls and never asks for a signing key or passphrase
 
 ## Repository structure
 
-\`\`\`text
+```text
 .
 ├── .github/workflows/pages.yml
 ├── public/
@@ -108,7 +118,7 @@ The console has no write controls and never asks for a signing key or passphrase
 ├── package.json
 ├── tsconfig.json
 └── vite.config.ts
-\`\`\`
+```
 
 ## License
 
