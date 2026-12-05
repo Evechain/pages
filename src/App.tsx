@@ -36,7 +36,7 @@ function useRoute() {
     const update = () => {
       window.location.hash = "/" + next;
       setRoute(next);
-      window.scrollTo({ top: 0, behavior: "instant" });
+      window.scrollTo({ top: 0, behavior: "auto" });
     };
     const viewDocument = document as Document & {
       startViewTransition?: (callback: () => void) => void;
@@ -671,6 +671,9 @@ function NetworkConsole() {
     try {
       base = new URL(endpoint.trim());
       if (base.protocol !== "https:" && base.protocol !== "http:") throw new Error("Use an https:// or http:// endpoint.");
+      if (window.location.protocol === "https:" && base.protocol === "http:" && !["localhost", "127.0.0.1", "[::1]"].includes(base.hostname)) {
+        throw new Error("Use HTTPS for public endpoints. Plain HTTP is allowed only for localhost during local development.");
+      }
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Enter a valid endpoint URL.");
       return;
@@ -856,7 +859,7 @@ function SearchOverlay({
           ))}
           {results.length === 0 && <div className="search-no-results">No matching pages. Try “SDK”, “Live” or “Agent”.</div>}
         </div>
-        <div className="search-modal-footer"><span>SEARCH EVECHAIN</span><span>↑ ↓ SELECT <i /> ENTER OPEN <i /> ESC CLOSE</span></div>
+        <div className="search-modal-footer"><span>SEARCH EVECHAIN</span><span>TAB NAVIGATE <i /> ENTER OPEN <i /> ESC CLOSE</span></div>
       </div>
     </div>
   );

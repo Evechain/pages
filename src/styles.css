@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
-
 :root {
   font-family: "DM Sans", sans-serif;
   color: #edf4f2;
@@ -545,7 +543,6 @@ a:hover .arrow-glyph, button:hover .arrow-glyph { transform: translate(3px, -1px
   .wordmark-copy strong { font-size: 11px; }
   .brand-mark { width: 30px; height: 30px; }
   .topbar-actions { gap: 7px; }
-  .theme-toggle { display: none; }
   .search-trigger { width: 31px; justify-content: center; padding: 0; }
   .search-trigger > span:not(.search-trigger-icon), .search-trigger kbd { display: none; }
   .search-trigger-icon { font-size: 21px; }
