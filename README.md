@@ -11,7 +11,7 @@ The site introduces **Vector Network — Web4**, explains the protocol architect
 - **Architecture:** the source-to-commit pipeline and repository map, with the Rust kernel shown as the authoritative state machine.
 - **Developers:** local Sandbox quickstart, five official SDK language entry points, signed client example and canonical documentation.
 - **Operations:** Sandbox, Beta and Live profile distinctions, Live readiness gates and operator runbooks.
-- **Network console:** opt-in, read-only HTTP inspection of `/healthz`, `/v1/network/info` and `/v1/network/status` at an endpoint supplied by the visitor.
+- **Network console:** opt-in, read-only HTTP inspection of `/healthz`, `/readyz`, `/v1/network/info`, `/v1/network/status` and `/v1/consensus/status` at an endpoint supplied by the visitor. HTTP error payloads are retained for operational diagnosis.
 - **Organization:** current Evechain repositories and their documented responsibilities.
 
 The interface uses hash-based navigation and ships as static assets. No server runtime, database, credentials, API keys, wallet connection or backend is required to host the organization site.
@@ -89,7 +89,16 @@ The Network Console performs three GET requests directly from the visitor's brow
 
 The endpoint must expose JSON responses and permit the Cloudflare Pages origin in its CORS policy. A cross-origin request can fail even if the node is healthy; in that case check the node's allowed-origin configuration or inspect the endpoint using an operator's own tooling.
 
-The console has no write controls and never asks for a signing key or passphrase. The site has no default endpoint and does not display simulated network telemetry.
+The console makes live, no-cache GET requests directly from the browser to the endpoint supplied by the visitor. It preserves non-2xx health/readiness payloads and displays each probe's HTTP status. It has no write controls and never asks for a signing key, passphrase or node credential. No production RPC endpoint is hard-coded: a public network status is displayed only after an operator supplies an endpoint that responds.
+
+## Production delivery
+
+- Cloudflare Pages serves the static application from the repository's `dist/` build output.
+- `public/_headers` applies content security, framing, transport, referrer and permissions policies.
+- Fingerprinted `/assets/` files are cached as immutable; the HTML entry point is revalidated.
+- `robots.txt`, `sitemap.xml`, canonical metadata and Organization JSON-LD are included for search engines.
+- `.well-known/security.txt` publishes the repository security-advisory contact.
+- The site does not embed an unverified public RPC endpoint or invent network health, height or signer data.
 
 ## Design and accessibility
 
