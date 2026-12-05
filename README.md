@@ -108,7 +108,7 @@ The console makes live, no-cache GET requests directly from the browser to the e
 - Reduced-motion preference support.
 - Semantic page landmarks, labels, and visible focus states.
 - No decorative chart that could be mistaken for live metrics.
-- Protocol illustration is explicitly labelled as a model, not live telemetry.
+- The architecture graphic is a static protocol illustration; operational data is requested from operator-supplied node endpoints in the Network Console.
 
 ## Repository structure
 
