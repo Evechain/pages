@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="35" y1="22" x2="1170" y2="650" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E2029"/><stop offset="1" stop-color="#061018"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 300 -300 0 930 300)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#66C99D" stop-opacity=".23"/><stop offset="1" stop-color="#66C99D" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v630H0z"/>
+  <path fill="url(#glow)" d="M0 0h1200v630H0z"/>
+  <g opacity=".18" stroke="#A1CDBB">
+    <circle cx="951" cy="310" r="202"/><circle cx="951" cy="310" r="156" stroke-dasharray="4 12"/>
+    <path d="m951 108 174 101v202L951 512 777 411V209l174-101Z"/>
+    <path d="M951 108v202m0 0 174 101M951 310 777 411"/>
+    <path d="m777 209 348 202m-348 0 348-202"/>
+  </g>
+  <g stroke="#94E6C3" stroke-width="2">
+    <path d="m951 225 74 43v85l-74 43-74-43v-85l74-43Z"/>
+    <path d="M951 225v86m0 0 74 42m-74-42-74 42" opacity=".7"/>
+  </g>
+  <circle cx="951" cy="310" r="10" fill="#B1F1D4"/>
+  <g fill="#94E6C3">
+    <circle cx="951" cy="108" r="5"/><circle cx="1125" cy="209" r="5"/><circle cx="1125" cy="411" r="5"/><circle cx="951" cy="512" r="5"/><circle cx="777" cy="411" r="5"/><circle cx="777" cy="209" r="5"/>
+  </g>
+  <g transform="translate(86 92)">
+    <path d="M28 0 56 16v32L28 64 0 48V16L28 0Z" stroke="#94E6C3" stroke-width="2"/>
+    <path d="M28 0v32m0 0 28 16M28 32 0 48" stroke="#94E6C3" stroke-width="2"/>
+    <circle cx="28" cy="32" r="4" fill="#B1F1D4"/>
+    <text x="78" y="25" fill="#EDF4F2" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="5">EVECHAIN</text>
+    <text x="78" y="48" fill="#819B99" font-family="monospace" font-size="11" letter-spacing="3">VECTOR NETWORK</text>
+  </g>
+  <g transform="translate(88 255)">
+    <text x="0" y="0" fill="#94E6C3" font-family="monospace" font-size="13" letter-spacing="3">THE WEB4 NETWORK</text>
+    <text x="0" y="76" fill="#EDF4F2" font-family="Arial,sans-serif" font-size="60" font-weight="700" letter-spacing="-2">Build on a network</text>
+    <text x="0" y="145" fill="#94E6C3" font-family="Arial,sans-serif" font-size="60" font-weight="700" letter-spacing="-2">that can prove its work.</text>
+    <text x="0" y="204" fill="#A1B4B4" font-family="Arial,sans-serif" font-size="20">A deterministic protocol for identities, entities, agents and value.</text>
+  </g>
+  <path d="M88 565h1024" stroke="#47605B" stroke-opacity=".45"/>
+  <text x="88" y="596" fill="#71898D" font-family="monospace" font-size="11" letter-spacing="2">RUST KERNEL · BFT CONSENSUS · VECTOR LANGUAGE · EVENT-SOURCED STATE</text>
+</svg>
