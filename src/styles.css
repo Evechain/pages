@@ -708,3 +708,10 @@ body { font-size: 16px; }
 .search-results strong { font-size: 13px; }
 .search-results small { font-size: 11px; }
 .search-modal-input input { font-size: 15px; }
+
+
+/* Clear operational status for real node responses */
+.result-status-warning { background: #a8a8a8; box-shadow: 0 0 0 4px rgba(168, 168, 168, .14); }
+.endpoint-detail summary span { min-width: 76px; text-align: right; font-variant-numeric: tabular-nums; }
+.console-warnings { padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--panel-soft); }
+.console-warnings p { overflow-wrap: anywhere; }
